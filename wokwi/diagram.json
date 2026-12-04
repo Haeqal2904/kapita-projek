@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "author": "Smart Dam Monitor Prototype",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -180,
+      "left": -120,
+      "attrs": {
+        "distance": "120"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -160,
+      "left": 170,
+      "attrs": {
+        "horn": "single",
+        "hornColor": "#2563eb"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 35,
+      "left": 210,
+      "attrs": {
+        "mode": "smooth",
+        "volume": "0.35"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_safe",
+      "top": 20,
+      "left": -175,
+      "attrs": {
+        "color": "green",
+        "label": "AMAN"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_safe",
+      "top": 70,
+      "left": -160,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_warn",
+      "top": 20,
+      "left": -125,
+      "attrs": {
+        "color": "yellow",
+        "label": "WASPADA"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_warn",
+      "top": 95,
+      "left": -160,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_danger",
+      "top": 20,
+      "left": -75,
+      "attrs": {
+        "color": "red",
+        "label": "BAHAYA"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_danger",
+      "top": 120,
+      "left": -160,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_offline",
+      "top": 175,
+      "left": -175,
+      "attrs": {
+        "color": "red",
+        "label": "SIM OFFLINE"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_invalid",
+      "top": 175,
+      "left": -75,
+      "attrs": {
+        "color": "blue",
+        "label": "BAD PAYLOAD"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic1:VCC", "esp:5V", "red", [ "v20", "h100" ] ],
+    [ "ultrasonic1:GND", "esp:GND.1", "black", [ "v20", "h-10" ] ],
+    [ "ultrasonic1:TRIG", "esp:5", "orange", [ "v40", "h170" ] ],
+    [ "ultrasonic1:ECHO", "esp:18", "cyan", [ "v50", "h180" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-40", "v280" ] ],
+    [ "servo1:GND", "esp:GND.2", "black", [ "h-30", "v130" ] ],
+    [ "servo1:PWM", "esp:19", "purple", [ "h-20", "v195" ] ],
+    [ "bz1:1", "esp:GND.2", "black", [ "v20", "h-80" ] ],
+    [ "bz1:2", "esp:23", "magenta", [ "v10", "h-80" ] ],
+    [ "led_safe:A", "r_safe:1", "green", [ "v0" ] ],
+    [ "r_safe:2", "esp:25", "green", [ "h30", "v15" ] ],
+    [ "led_safe:C", "esp:GND.1", "black", [ "v110", "h145" ] ],
+    [ "led_warn:A", "r_warn:1", "gold", [ "v0" ] ],
+    [ "r_warn:2", "esp:26", "gold", [ "h40", "v10" ] ],
+    [ "led_warn:C", "esp:GND.1", "black", [ "v110", "h95" ] ],
+    [ "led_danger:A", "r_danger:1", "red", [ "v0" ] ],
+    [ "r_danger:2", "esp:27", "red", [ "h50", "v5" ] ],
+    [ "led_danger:C", "esp:GND.1", "black", [ "v110", "h45" ] ],
+    [ "btn_offline:1.r", "esp:32", "red", [ "h30", "v-115" ] ],
+    [ "btn_offline:2.r", "esp:GND.1", "black", [ "h20", "v-50" ] ],
+    [ "btn_invalid:1.r", "esp:33", "blue", [ "h25", "v-100" ] ],
+    [ "btn_invalid:2.r", "esp:GND.1", "black", [ "h15", "v-50" ] ]
+  ],
+  "dependencies": {}
+}
